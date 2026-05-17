@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Event Sphere</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h1>
+            Smart Event Sphere
+        </h1>
+
+        <div>
+
+            <button onclick="toggleDarkMode()">
+                Dark Mode
+            </button>
+
+            <button onclick="logoutUser()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="main-container">
+
+        <!-- SEARCH -->
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Events"
+            onkeyup="searchEvents()"
+        >
+
+
+
+        <!-- ADD EVENT -->
+
+        <div class="form-container">
+
+            <h2>
+                Add Event
+            </h2>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Event Title"
+            >
+
+            <input
+                type="text"
+                id="date"
+                placeholder="Event Date"
+            >
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Event Location"
+            >
+
+            <button onclick="addEvent()">
+                Add Event
+            </button>
+
+        </div>
+
+
+
+        <!-- UPCOMING EVENTS -->
+
+        <h2 class="section-title">
+            Upcoming Events
+        </h2>
+
+        <div id="event-container">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- QR TICKET MODAL -->
+
+    <div id="ticketModal"
+         class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-btn"
+                  onclick="closeModal()">
+
+                &times;
+
+            </span>
+
+            <h2>
+                Event Ticket
+            </h2>
+
+            <p id="ticketEventName">
+
+            </p>
+
+            <div id="qrcode">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CHATBOT BUTTON -->
+
+    <button class="chatbot-button"
+            onclick="toggleChatbot()">
+
+        💬
+
+    </button>
+
+
+
+    <!-- CHATBOT -->
+
+    <div id="chatbot"
+         class="chatbot-container">
+
+        <div class="chat-header">
+
+            AI Event Bot
+
+        </div>
+
+        <div id="chatMessages"
+             class="chat-messages">
+
+        </div>
+
+        <div class="chat-input-container">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask something..."
+            >
+
+            <button onclick="sendMessage()">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
